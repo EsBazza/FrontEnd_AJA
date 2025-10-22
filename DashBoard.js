@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomePage from './pages/HomePage';
 import StudentList from './pages/StudentList';
 import AddStudent from './pages/AddStudent';
+import ReviewPage from './pages/ReviewPage';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,6 +27,11 @@ export default function Dashboard() {
           name="AddStudent" 
           component={AddStudent}
           options={{ title: 'Add New Student' }}
+        />
+        <Stack.Screen 
+          name="ReviewPage" 
+          component={ReviewPage}
+          options={{ title: 'Review Student Information' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

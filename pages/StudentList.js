@@ -18,38 +18,15 @@ const StudentList = () => {
     axios
       .get('http://192.168.30.226:8000/api/view/students/')
       .then(res => {
-        console.log('API Response:', res.data);
-        console.log('First student:', res.data[0]);
         setStudents(res.data || []);
       })
       .catch(err => {
-        console.error('Error details:', err);
-        console.error('Error response:', err.response);
-        console.error('Error message:', err.message);
-        const errorMessage = err.response?.data?.message || err.message || 'Failed to fetch students';
-        setError(errorMessage);
+        setError('Failed to fetch students');
       })
       .finally(() => {
         setLoading(false);
       });
   };
-
-  if (loading) {
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#007AFF" />
-        <Text style={styles.loadingText}>Loading students...</Text>
-      </View>
-    );
-  }
-
-  if (error) {
-    return (
-      <View style={styles.centerContainer}>
-        <Text style={styles.errorText}>{error}</Text>
-      </View>
-    );
-  }
 
   return (
     <View style={styles.container}>

@@ -15,48 +15,21 @@ const AddStudent = ({ navigation }) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = () => {
     if (!formData.student_id || !formData.full_name || !formData.course || !formData.year_level) {
       Alert.alert('Error', 'Please fill in all fields');
       return;
     }
 
-    console.log('Submitting data:', formData);
-
-    try {
-      const response = await axios.post(
-        'http://192.168.30.226:8000/api/add/students/', 
-        {
-          student_id: formData.student_id,
-          full_name: formData.full_name,
-          course: formData.course,
-          year_level: parseInt(formData.year_level)
-        },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-          }
-        }
-      );
-      console.log('Response:', response.data);
-      Alert.alert('Success', 'Student added successfully!');
-      
-      // Clear form
-      setFormData({
-        student_id: '',
-        full_name: '',
-        course: '',
-        year_level: ''
-      });
-      
-      // Navigate back to student list
-      navigation.navigate('StudentList');
-    } catch (error) {
-      console.log('Error details:', error);
-      console.log('Error response:', error.response);
-      console.log('Error data:', error.response?.data);
-      Alert.alert('Error', JSON.stringify(error.response?.data || 'Something went wrong'));
-    }
+    // Navigate to ReviewPage with formData
+    navigation.navigate('ReviewPage', { 
+      formData: {
+        student_id: formData.student_id,
+        full_name: formData.full_name,
+        course: formData.course,
+        year_level: parseInt(formData.year_level)
+      }
+    });
   };
 
   return (
@@ -101,7 +74,7 @@ const AddStudent = ({ navigation }) => {
           style={styles.button} 
           onPress={handleSubmit}
         >
-          <Text style={styles.buttonText}>Add Student</Text>
+          <Text style={styles.buttonText}>Review & Submit</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
